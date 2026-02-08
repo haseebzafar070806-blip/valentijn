@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Valentijns Verrassing</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    background: #ffe6f0;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    margin-top: 50px;
+    color: #e60073;
+    animation: fadeIn 2s ease-in;
+  }
+
+  .buttons {
+    margin-top: 50px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 20px;
+    margin: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #nee {
+    pointer-events: none;
+    background-color: #ccc;
+    color: #666;
+  }
+
+  #ja {
+    background-color: #ff4da6;
+    color: white;
+  }
+
+  .flowers, .confetti {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .message, .apology {
+    margin-top: 30px;
+    font-size: 24px;
+    color: #e60073;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+  }
+
+  .apology { color: #800000; }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes floatUp {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-1000px);}
+  }
+
+  .flower {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp linear infinite;
+  }
+</style>
+</head>
+<body>
+
+<h1>Wil je mijn Valentijn zijn? 💖</h1>
+
+<div class="buttons">
+  <button id="ja">Ja</button>
+  <button id="nee">Nee</button>
+</div>
+
+<div class="flowers"></div>
+<div class="confetti"></div>
+<div class="message">Ik hou heel veel van jou! Je bent het mooiste wat mij is overkomen. 💕</div>
+<div class="apology">Het spijt me als ik je ooit pijn heb gedaan. 😔</div>
+
+<audio id="flowerSound" src="https://www.soundjay.com/nature/sounds/birds-01.mp3"></audio>
+<audio id="apologySound" src="https://www.soundjay.com/human/sounds/sigh-01.mp3"></audio>
+
+<script>
+const jaBtn = document.getElementById('ja');
+const flowersDiv = document.querySelector('.flowers');
+const confettiDiv = document.querySelector('.confetti');
+const message = document.querySelector('.message');
+const apology = document.querySelector('.apology');
+const flowerSound = document.getElementById('flowerSound');
+const apologySound = document.getElementById('apologySound');
+
+function createFlower() {
+  const flower = document.createElement('div');
+  flower.className = 'flower';
+  const flowerEmojis = ['🌸','🌹','💐','🌺','🌷','🌻','🥀'];
+  flower.innerText = flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+  flower.style.left = Math.random()*100 + 'vw';
+  flower.style.animationDuration = (Math.random()*5+5) + 's';
+  flower.style.fontSize = (Math.random()*30+20) + 'px';
+  flowersDiv.appendChild(flower);
+  setTimeout(() => flower.remove(), 7000);
+}
+
+function createConfetti() {
+  const conf = document.createElement('div');
+  conf.innerText = '🎉';
+  conf.style.position = 'absolute';
+  conf.style.left = Math.random()*100 + 'vw';
+  conf.style.top = '0';
+  conf.style.fontSize = (Math.random()*30+20) + 'px';
+  conf.style.animation = 'floatUp ' + (Math.random()*5+5) + 's linear forwards';
+  conf.style.pointerEvents = 'none';
+  confettiDiv.appendChild(conf);
+  setTimeout(() => conf.remove(), 7000);
+}
+
+jaBtn.addEventListener('click', () => {
+  flowerSound.play();
+  const flowerInterval = setInterval(createFlower, 300);
+  const confettiInterval = setInterval(createConfetti, 200);
+
+  setTimeout(() => {
+    message.style.opacity = 1;
+  }, 2000);
+
+  setTimeout(() => {
+    apology.style.opacity = 1;
+    apologySound.play();
+    clearInterval(flowerInterval);
+    clearInterval(confettiInterval);
+  }, 5000);
+});
+</script>
+
+</body>
+</html>
